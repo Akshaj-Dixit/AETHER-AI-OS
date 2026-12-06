@@ -1,0 +1,14 @@
+name: A.E.T.H.E.R. 24/7 Keep-Alive
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Health Endpoint
+        run: |
+          curl -sS --max-time 55 -w "\nHTTP Status: %{http_code}\n" "https://aether-os-ai.onrender.com/api/health" || true
