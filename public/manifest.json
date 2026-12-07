@@ -1,0 +1,57 @@
+{
+  "id": "/?source=aether-v2",
+  "name": "A.E.T.H.E.R. AI OS — Autonomous Study & Coding Workspace",
+  "short_name": "A.E.T.H.E.R.",
+  "description": "A.E.T.H.E.R. — Modular Autonomous Study, Coding & 3D Engineering Workspace architected by Akshaj Dixit.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "tabbed", "standalone"],
+  "orientation": "any",
+  "background_color": "#070a10",
+  "theme_color": "#38bdf8",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["productivity", "education", "developer", "utilities"],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": ["focus-existing", "auto"]
+  },
+  "edge_side_panel": {
+    "preferred_width": 420
+  },
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://wsrv.nl/?url=aether-os-ai.onrender.com/logo.png&w=512&h=512&output=png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://wsrv.nl/?url=aether-os-ai.onrender.com/logo.png&w=192&h=192&output=png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "J.A.R.V.I.S. Level-∞ Agent",
+      "short_name": "Jarvis Agent",
+      "description": "Launch Autonomous ReAct Agent & Homework Solver",
+      "url": "/?mode=jarvis"
+    },
+    {
+      "name": "3D Circuit & DNA Labs",
+      "short_name": "3D Labs",
+      "description": "Open 3D Golden Circuit & 4K DNA Labs",
+      "url": "/?mode=circuit"
+    }
+  ]
+}
