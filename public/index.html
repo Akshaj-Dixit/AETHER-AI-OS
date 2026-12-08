@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#070a10" />
+  <meta name="author" content="Akshaj Dixit — A.E.T.H.E.R. AI OS" />
+  <meta property="og:title" content="A.E.T.H.E.R. AI OS — Autonomous Study &amp; Coding Workspace" />
+  <meta property="og:description" content="Modular Multimodal AI OS with J.A.R.V.I.S. Level-∞ ReAct Agent, Snap &amp; Solve Homework Solver, 3D Hardware &amp; DNA Labs, 50+ Lang IDE &amp; 88-Key Piano." />
+  <meta property="og:image" content="/logo.png" />
+  <title>A.E.T.H.E.R. AI OS — Autonomous Study &amp; Coding Workspace</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style id="aetherDynamicTheme"></style>
+</head>
+<body>
+
+  <!-- 1. EXECUTIVE LOGIN / SIGN UP GATE -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-wrap">
+      <header class="auth-top">
+        <div class="brand-lockup">
+          <img src="/logo.png" alt="A.E.T.H.E.R." class="brand-logo" onerror="this.onerror=null;this.src='/logo.svg'" />
+          <div>
+            <div class="brand-name">A.E.T.H.E.R. <span>AI OS</span> <em class="tag-pill">v2.0 MODULAR</em></div>
+            <div class="brand-sub">(A)kshaj's (E)xecutive (T)echnology &amp; (H)euristic (E)ngineering (R)esource • Architected by Akshaj Dixit</div>
+          </div>
+        </div>
+        <div class="theme-seg">
+          <button class="seg-btn active" data-theme="dark" onclick="AETHER_OS.setTheme('dark')">🌙 DARK</button>
+          <button class="seg-btn" data-theme="light" onclick="AETHER_OS.setTheme('light')">☀️ LIGHT</button>
+        </div>
+      </header>
+
+      <div class="auth-grid">
+        <!-- Left: Clean Honest Platform Summary -->
+        <section class="auth-hero">
+          <span class="pill-outline">AUTONOMOUS STUDY, CODING &amp; 3D ENGINEERING OS</span>
+          <h1>One Clean Workspace for AI Agents, Code &amp; 3D Science Labs.</h1>
+          <p class="hero-copy">
+            Powered by <b>Gemini &amp; Groq LPU</b> with live web grounding. Built with the <b>J.A.R.V.I.S. Level-∞ Autonomous ReAct Agent</b>, <b>Homework Snap &amp; Solve</b>, <b>3D Golden Zero-PCB Circuit &amp; IoT Sensor Lab</b>, <b>4K 3D DNA/CRISPR</b>, and a <b>50+ Language Code IDE</b>.
+          </p>
+          <div class="mini-cards">
+            <div class="mini-card"><h4>⚡ J.A.R.V.I.S. Level-∞</h4><p>Multi-step ReAct agent with Live Web Search, Sandboxed Code, Homework Snap &amp; Solve, and Smart Memory.</p></div>
+            <div class="mini-card"><h4>🧊 3D Circuit &amp; Bio Labs</h4><p>3D Golden Zero-PCB with IoT weather sensors &amp; thermal blast physics, 4K 3D DNA/CRISPR &amp; Solar System.</p></div>
+            <div class="mini-card"><h4>💻 IDE, Forge &amp; Piano</h4><p>Sandboxed multi-language IDE, Live App Forge, 88-Key Concert Grand Piano &amp; Grandmaster Chess.</p></div>
+            <div class="mini-card"><h4>🛡️ Privacy-First Crypto</h4><p>Argon2id + PBKDF2-SHA512, AES-256-GCM personal vault, PII-masked contacts &amp; Server HttpOnly JWT.</p></div>
+          </div>
+        </section>
+
+        <!-- Right: Clean Auth Card (LOGIN = User+Pass | SIGN UP = All Details Once) -->
+        <section class="auth-card">
+          <div class="auth-tabs">
+            <button id="tabLogin" class="auth-tab active" onclick="AETHER_OS.switchAuthTab('login')">LOGIN</button>
+            <button id="tabSignup" class="auth-tab" onclick="AETHER_OS.switchAuthTab('signup')">SIGN UP</button>
+          </div>
+          <input id="authUser" class="field" type="text" placeholder="Username" autocomplete="username" />
+          <input id="authContact" class="field hidden" type="text" placeholder="Email ID or 10-Digit Mobile Number (Required)" autocomplete="email" />
+          <input id="authCallName" class="field hidden" type="text" placeholder="Call Name (How should A.E.T.H.E.R. address you?)" autocomplete="nickname" />
+          <input id="authPass" class="field" type="password" placeholder="Password" autocomplete="current-password" />
+          <div class="auth-row-meta">
+            <label class="chk-label"><input type="checkbox" onchange="document.getElementById('authPass').type=this.checked?'text':'password'" /> Show Password</label>
+            <span class="crypto-hint">Argon2id + HttpOnly JWT</span>
+          </div>
+          <label class="chk-label legal-row">
+            <input type="checkbox" id="authAgree" checked />
+            <span>I agree to the <a onclick="AETHER_OS.openLegal('terms')">Terms &amp; Conditions</a> and <a onclick="AETHER_OS.openLegal('privacy')">Privacy Policy</a>.</span>
+          </label>
+          <button id="authSubmitBtn" class="btn-primary" onclick="AETHER_OS.submitAuth()">LOGIN TO WORKSPACE</button>
+          <div class="or-sep">OR</div>
+          <button class="btn-ghost" onclick="AETHER_OS.enterGuest()">CONTINUE AS GUEST</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN FULL-SCREEN MODULAR OS SHELL (100% FLEXBOX) -->
+  <div id="osShell" class="os-shell hidden">
+    <!-- Left Collapsible Studio & Apps Drawer -->
+    <aside id="leftDrawer" class="drawer-left closed">
+      <div class="drawer-head">
+        <span class="drawer-title">📦 A.E.T.H.E.R. APPS</span>
+        <button class="icon-btn" onclick="AETHER_OS.toggleLeftDrawer()">✕</button>
+      </div>
+      <button class="btn-primary sm" onclick="AETHER_OS.newChat(); AETHER_OS.openStudio('chat')">＋ New Session</button>
+      <button class="btn-jarvis sm" onclick="JARVIS_AGENT.open(); AETHER_OS.toggleLeftDrawer(false)">⚡ J.A.R.V.I.S. Level-∞</button>
+
+      <div class="nav-group-label">CORE WORKSPACES</div>
+      <button class="nav-link active" data-ws="chat" onclick="AETHER_OS.openStudio('chat')">💬 AI Chat &amp; Vision</button>
+      <button class="nav-link" data-ws="ide" onclick="AETHER_OS.openStudio('ide')">💻 50+ Lang Code IDE</button>
+      <button class="nav-link" data-ws="forge" onclick="AETHER_OS.openStudio('forge')">🚀 Live App &amp; Game Forge</button>
+      <button class="nav-link" data-ws="docs" onclick="AETHER_OS.openStudio('docs')">📝 Docs &amp; Quant Sheets</button>
+
+      <div class="nav-group-label">3D SCIENCE &amp; HARDWARE LABS</div>
+      <button class="nav-link" data-ws="circuit" onclick="AETHER_OS.openStudio('circuit')">🧊 3D Golden Circuit &amp; IoT</button>
+      <button class="nav-link" data-ws="dna" onclick="AETHER_OS.openStudio('dna')">🧬 4K 3D DNA &amp; CRISPR</button>
+      <button class="nav-link" data-ws="periodic" onclick="AETHER_OS.openStudio('periodic')">🧪 118 Periodic + Thermal</button>
+      <button class="nav-link" data-ws="solar" onclick="AETHER_OS.openStudio('solar')">🪐 3D Solar &amp; Exoplanets</button>
+
+      <div class="nav-group-label">CREATIVE &amp; STRATEGY EXTRAS</div>
+      <button class="nav-link" data-ws="piano" onclick="AETHER_OS.openStudio('piano')">🎹 88-Key Concert Piano</button>
+      <button class="nav-link" data-ws="chess" onclick="AETHER_OS.openStudio('chess')">♟️ Grandmaster Chess (WASD)</button>
+      <button class="nav-link" data-ws="arhand" onclick="AETHER_OS.openStudio('arhand')">🖐️ AR Hand Jutsu &amp; Pixels</button>
+      <button class="nav-link" data-ws="vault" onclick="AETHER_OS.openStudio('vault')">🔐 AES-256-GCM Vault</button>
+
+      <div class="nav-group-label">SYSTEM &amp; LEGAL</div>
+      <button class="nav-link" onclick="AETHER_OS.openCustomizer()">🎨 UI &amp; Theme Customizer</button>
+      <button class="nav-link" onclick="AETHER_OS.openProModal()">💎 A.E.T.H.E.R. PRO Plans</button>
+      <button class="nav-link" onclick="AETHER_OS.openLegal('terms')">📜 Terms &amp; Conditions</button>
+      <button class="nav-link" onclick="AETHER_OS.openLegal('privacy')">🔒 Privacy Policy</button>
+
+      <div class="drawer-foot">
+        <div id="sidebarUserLabel">Guest Mode</div>
+        <a href="mailto:support.aetheros@gmail.com">support.aetheros@gmail.com</a>
+      </div>
+    </aside>
+
+    <!-- Center Full-Width Workspace Column -->
+    <main class="main-col">
+      <!-- Single Clean Non-Overlapping Topbar -->
+      <header class="topbar">
+        <div class="top-left">
+          <button class="icon-btn pill-soft" onclick="AETHER_OS.toggleLeftDrawer()" title="Menu &amp; Apps">☰</button>
+          <button id="jarvisHeroBtn" class="btn-jarvis-hero" onclick="JARVIS_AGENT.open()">⚡ J.A.R.V.I.S. Level-∞</button>
+          <button class="pill-btn" onclick="AETHER_OS.toggleLeftDrawer()">📦 Menu / Apps</button>
+          <span id="activeTitleText" class="session-title hide-sm">A.E.T.H.E.R. Workspace</span>
+        </div>
+
+        <div class="top-right">
+          <span id="eqStatusPill" class="eq-pill hide-md" onclick="AETHER_OS.cycleEqPreview()" title="Click to preview EQ UI Morphing">🌿 Calm</span>
+          <span id="userStatusPill" class="status-pill hide-sm" onclick="AETHER_OS.logoutToGate()">GUEST</span>
+          <button class="icon-btn" onclick="AETHER_OS.toggleTheme()" id="topThemeIcon" title="Light / Dark Mode">☀️</button>
+          <button class="icon-btn" onclick="AETHER_OS.newChat(); AETHER_OS.openStudio('chat')" title="New Chat">＋</button>
+          <button class="icon-btn pill-soft" onclick="AETHER_OS.toggleRightDrawer()" title="Models &amp; Run Settings">🎚️</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: CLEAN AI CHAT & VISION -->
+      <section id="chatView" class="chat-view">
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div class="chat-dock">
+          <div id="chatImgStrip" class="img-strip hidden">
+            <img id="chatImgThumb" src="" alt="Preview" />
+            <span id="chatImgName">Image attached</span>
+            <button class="icon-btn" onclick="AETHER_OS.clearAttachedImage()">✕</button>
+          </div>
+          <div class="input-bar">
+            <input type="file" id="chatFileInp" accept="image/*,.txt,.js,.py,.html,.css,.json,.csv" class="hidden" onchange="AETHER_OS.handleFilePick(this.files[0]); this.value=''" />
+            <button class="icon-btn" onclick="document.getElementById('chatFileInp').click()" title="Attach Image or File">📎</button>
+            <button class="icon-btn" onclick="JARVIS_AGENT.openSnapSolve()" title="Homework Snap &amp; Solve Camera">📸</button>
+            <button class="icon-btn" id="voiceMicBtn" onclick="AETHER_OS.toggleVoice()" title="Live Voice">🎙️</button>
+            <input id="promptInput" type="text" placeholder="Ask anything, search the live web, or paste a screenshot (Ctrl+V)..." autocomplete="off" />
+            <button id="sendBtn" class="btn-send" onclick="AETHER_OS.sendMessage()">SEND</button>
+          </div>
+          <div class="dock-foot">
+            <span>AI outputs may be inaccurate — verify critical info.</span>
+            <span>•</span>
+            <a onclick="AETHER_OS.openLegal('terms')">Terms</a>
+            <span>•</span>
+            <a onclick="AETHER_OS.openLegal('privacy')">Privacy</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FULL-SCREEN DEDICATED STUDIO MOUNT -->
+      <section id="studioView" class="studio-view hidden">
+        <div class="studio-bar">
+          <div>
+            <h2 id="studioTitle">Studio</h2>
+            <p id="studioDesc"></p>
+          </div>
+          <div class="studio-bar-actions">
+            <button class="pill-btn" onclick="AETHER_OS.openStudio('chat')">← Back to Chat</button>
+          </div>
+        </div>
+        <div id="studioRoot" class="studio-root"></div>
+      </section>
+    </main>
+
+    <!-- Right Collapsible Run Settings & Model Selector Drawer -->
+    <aside id="rightDrawer" class="drawer-right closed">
+      <div class="drawer-head">
+        <span class="drawer-title">⚙️ RUN SETTINGS</span>
+        <button class="icon-btn" onclick="AETHER_OS.toggleRightDrawer()">✕</button>
+      </div>
+
+      <div class="settings-card clickable" onclick="AETHER_OS.openModelPicker()">
+        <div class="row-between"><b id="rsModelTitle">Aether 4 Argon</b><span class="link-blue">Change ▸</span></div>
+        <div id="rsModelId" class="mono-sub">aether-4-argon</div>
+        <p id="rsModelDesc" class="muted-xs">Balanced flagship engine powered by Gemini &amp; Groq LPU with live web grounding.</p>
+      </div>
+
+      <div class="settings-card">
+        <label class="label-xs">Custom System Instructions</label>
+        <textarea id="rsSysPrompt" class="field sm" rows="2" placeholder="Optional tone or role..."></textarea>
+      </div>
+
+      <div class="settings-card">
+        <label class="label-xs">Language / Response Style</label>
+        <select id="rsLangMode" class="field sm">
+          <option value="Auto (English, Hindi & Hinglish)">🌐 Auto / Hinglish</option>
+          <option value="English">🇬🇧 English</option>
+          <option value="Hindi">🇮🇳 हिन्दी (Hindi)</option>
+          <option value="Concise Bullet Points">🎯 Ultra-Concise</option>
+          <option value="Step-by-Step Olympiad Tutor">🎓 Step-by-Step Tutor</option>
+        </select>
+      </div>
+
+      <div class="settings-card">
+        <div class="toggle-row"><span>🔊 Voice Readout</span><input type="checkbox" id="rsVoiceTts" checked /></div>
+        <div class="toggle-row"><span>🧠 EQ Color Morphing</span><input type="checkbox" id="rsEqMorph" checked /></div>
+        <div class="toggle-row"><span>⏱️ 25:00 Focus Timer</span><button class="pill-btn xs" id="focusBtn" onclick="AETHER_OS.toggleFocusTimer()">25:00</button></div>
+      </div>
+
+      <div class="settings-card">
+        <button class="btn-ghost sm" onclick="AETHER_OS.openCustomizer()">🎨 Open UI Customizer</button>
+        <button class="btn-ghost sm" onclick="AETHER_OS.logoutToGate()">👤 Switch Account / Logout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 3. MODALS & OVERLAYS (SINGLE CLEAN INSTANCE EACH — ZERO DUPLICATES!) -->
+  <div id="jarvisOverlay" class="overlay-full hidden"></div>
+  <div id="universalModal" class="modal-backdrop hidden" onclick="if(event.target===this) AETHER_OS.closeModal()">
+    <div id="universalModalBox" class="modal-card"></div>
+  </div>
+  <div id="adminModal" class="overlay-full hidden"></div>
+  <div id="toastStack" class="toast-stack"></div>
+
+  <!-- Clean Modular Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous" async></script>
+  <script src="/app.js"></script>
+  <script src="/jarvis.js"></script>
+  <script src="/studios.js"></script>
+</body>
+</html>
